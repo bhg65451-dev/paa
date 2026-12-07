@@ -5,8 +5,10 @@ WORKDIR /app
 COPY package.json ./
 COPY prisma ./prisma
 COPY scripts ./scripts
-# The project postinstall runs Prisma generation with a build-only fallback URL.
+# Skip automatic postinstall generation while installing packages, then generate
+# the client in a separate layer with the build-only fallback database URL.
 RUN PRISMA_SKIP_POSTINSTALL_GENERATE=1 npm install
+RUN node scripts/prisma-generate.cjs
 
 COPY tsconfig.json ./
 COPY src ./src
