@@ -50,9 +50,9 @@ Run `npm test`. Coverage includes health, card filtering, roleplay mock mode, CO
 
 ## Render deployment
 
-The root `render.yaml` defines PostgreSQL, a Node web service, a persistent disk mounted at `/var/data`, and a Vite static site. The API start command applies migrations and seeds before listening. The static site build receives `VITE_API_BASE_URL` and rewrites SPA paths to `index.html`. CORS allows the configured frontend origin and local Vite development origins only.
+The root `render.yaml` defines PostgreSQL, a Docker web service, a persistent disk mounted at `/var/data`, and a Vite static site. The API start command applies migrations and seeds before listening. The static site build receives `VITE_API_BASE_URL` and rewrites SPA paths to `index.html`. CORS allows the configured frontend origin and local Vite development origins only.
 
-The API service uses a paid plan because Render persistent disks require a paid web service. Set `LLM_API_KEY` in the Render dashboard only if the LLM option is needed. Never put secrets in frontend variables.
+The API Docker service explicitly uses the repository root as its build context so `src/`, `prisma/`, and `scripts/` are available to the Dockerfile. It uses a paid plan because Render persistent disks require a paid web service. Set `LLM_API_KEY` in the Render dashboard only if the LLM option is needed. Never put secrets in frontend variables.
 
 ## Before pushing to GitHub
 

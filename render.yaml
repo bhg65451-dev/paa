@@ -1,10 +1,11 @@
 services:
   - type: web
     name: hakka-workplace-learning-api
-    runtime: node
+    runtime: docker
     plan: starter
-    buildCommand: PRISMA_SKIP_POSTINSTALL_GENERATE=1 npm install --include=dev && npm run build
-    startCommand: npm start
+    rootDir: .
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     disk:
       name: checkin-audio
